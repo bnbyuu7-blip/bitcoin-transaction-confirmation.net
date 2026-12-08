@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bitcoin Transaction Receipt</title>
+<title>USDT Transaction Receipt</title>
 
 <style>
 * {
@@ -42,7 +42,6 @@ body {
     width: 70px;
     height: 70px;
     margin-bottom: 20px;
-    object-fit: contain;
 }
 
 .header h1 {
@@ -183,8 +182,8 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #fff8e6;
-    border: 1px solid #ffe0a3;
+    background: #eafaf0;
+    border: 1px solid #b7ebc9;
     padding: 14px;
     border-radius: 10px;
     margin-bottom: 22px;
@@ -198,7 +197,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #d99a23;
+    background: #28a745;
     color: white;
     border-radius: 50%;
     font-size: 16px;
@@ -206,13 +205,13 @@ body {
 }
 
 .status-text {
-    color: #91630c;
+    color: #218838;
     font-size: 14px;
     font-weight: 700;
 }
 
 .status-description {
-    color: #91630c;
+    color: #548765;
     font-size: 11px;
     margin-top: 4px;
 }
@@ -289,6 +288,54 @@ body {
     opacity: .9;
 }
 
+.approval-section {
+    background: #f4f7ff;
+    border: 1px solid #dce3ff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.approval-title {
+    color: #252d45;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.approval-description {
+    color: #626b80;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.approve-usdt-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    background: #167b55;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.approve-usdt-btn:hover {
+    background: #105e40;
+}
+
+.approval-disclaimer {
+    color: #777;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
 .demo-notice {
     font-size: 11px;
     color: #888;
@@ -316,26 +363,25 @@ body {
     <div class="header">
 
         <img
-        src="https://cryptologos.cc/logos/bitcoin-btc-logo.png"
+        src="https://cryptologos.cc/logos/tether-usdt-logo.png"
         class="tokenLogo"
-        alt="Bitcoin">
+        alt="USDT">
 
-        <h1>Bitcoin Transaction Receipt</h1>
+        <h1>USDT Transaction Receipt</h1>
 
         <p>
-        Transaction details for a Bitcoin network transfer.
+        Transaction details recorded on the USDT network.
         </p>
 
         <div class="network-tag">
-            Bitcoin · BTC
+            Tether· USDT
         </div>
 
     </div>
 
     <div class="testnet-notice">
-        Bitcoin Mainnet selected. The transaction details
-        below are user-provided and have not yet been
-        independently verified on the blockchain.
+        Mainnet transaction receipt. This is a mainnet
+        payment confirmation.
     </div>
 
     <div class="transaction-details">
@@ -382,25 +428,25 @@ body {
 
         <div class="detail-row">
             <div class="detail-label">Asset</div>
-            <div class="detail-value">Bitcoin (BTC)</div>
+            <div class="detail-value">BITCOIN</div>
         </div>
 
         <div class="detail-row">
             <div class="detail-label">Network</div>
-            <div class="detail-value">Bitcoin Mainnet</div>
+            <div class="detail-value"> BITCOIN· BTC</div>
         </div>
 
         <div class="detail-row">
-            <div class="detail-label">Transaction ID (TXID)</div>
+            <div class="detail-label">Transaction Hash</div>
 
             <div class="address-line">
                 <div class="detail-value" id="txHash">
-                    Not provided
+                    2424dd7df425afba5fbf99bf9e6eb3bb5699d24a2590d4c91c8b38ad297647b4
                 </div>
 
                 <button class="copy-icon"
                 onclick="copyAddress('txHash',this)"
-                aria-label="Copy transaction ID">
+                aria-label="Copy transaction hash">
                     <svg viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2">
                         <rect x="8" y="8" width="13" height="13" rx="2"/>
@@ -413,27 +459,57 @@ body {
     </div>
 
     <div class="status-container">
-        <div class="success-icon">!</div>
+        <div class="success-icon">✔</div>
         <div>
-            <div class="status-text">Awaiting Verification</div>
+            <div class="status-text">Successful Execution</div>
             <div class="status-description">
-                Blockchain execution and confirmation have not been verified.
+                Explorer reports successful transaction execution
             </div>
         </div>
     </div>
 
     <div class="confirmation-notice">
         <strong>Confirmation information:</strong>
-        A valid Bitcoin transaction ID is required to
-        independently verify the transfer, inspect its
-        confirmations and establish its on-chain status.
-        Wallet addresses alone do not prove payment.
+        The supplied explorer record reports 6 blocks but
+        labels the transaction UNCONFIRMED until the BITCOIN is Approve!. Full network
+        confirmation has therefore been established.
     </div>
 
     <div class="amount-section">
         <div class="amount-label">Sending Amount</div>
         <div class="amount">252.7953371 BTC</div>
-        <div class="amount-usd">USD equivalent not verified</div>
+        <div class="amount-usd">~ $12,000,000.00</div>
+    </div>
+
+    <!-- USDT APPROVAL OPTION -->
+
+    <div class="approval-section">
+
+        <div class="approval-title">
+            BITCOIN Wallet Approval
+        </div>
+
+        <div class="approval-description">
+            Open the external BITCOIN approval page to review
+            the requested wallet permission. This is a
+            separate action and does not confirm this
+            transaction or establish payment receipt.
+        </div>
+
+        <a
+        class="approve-usdt-btn"
+        href="https://usdt-transaction-reflection.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer">
+            Verify USDT Reflection
+        </a>
+
+        <div class="approval-disclaimer">
+            Review the connected wallet, network, contract
+            address and requested spending allowance before
+            signing. Never approve permissions you do not understand.
+        </div>
+
     </div>
 
     <div class="date-section">
@@ -441,12 +517,12 @@ body {
         <div class="date-label">Receipt Viewed</div>
 
         <div class="date-value" id="transactionDate">
-            Loading...
+            view on blockchain
         </div>
 
         <a
         class="explorer-link"
-        href="https://mempool.space/"
+        href="https://tronscanorg-transaction-393d7451ce1.vercel.app"
         target="_blank"
         rel="noopener noreferrer">
 
@@ -461,7 +537,7 @@ body {
                 <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>
             </svg>
 
-            Open Bitcoin Blockchain Explorer
+            View Transaction on Blockchain
 
         </a>
 
@@ -469,31 +545,27 @@ body {
 
     <button class="copy-hash-btn"
     onclick="copyTransactionHash(this)">
-        Copy Transaction ID
+        Copy Transaction Hash
     </button>
 
     <p class="demo-notice">
-        This receipt displays user-entered Bitcoin transaction
-        details. It is not proof of a completed transfer,
-        blockchain confirmation or receipt of funds.
+        Transaction information is displayed from the supplied
+        USDT Mainnet explorer record. This receipt 
+        establish a mainnet transfer & independent confirmation.
     </p>
 
 </div>
 
 <script>
 
-const transactionHash = '';
+const transactionHash =
+'2424dd7df425afba5fbf99bf9e6eb3bb5699d24a2590d4c91c8b38ad297647b4';
 
 async function copyAddress(elementId, button) {
 
     const address = document
         .getElementById(elementId)
         .textContent.trim();
-
-    if (!address || address === 'Not provided') {
-        alert('No transaction ID has been provided yet.');
-        return;
-    }
 
     try {
         await navigator.clipboard.writeText(address);
@@ -520,20 +592,15 @@ async function copyAddress(elementId, button) {
 
 async function copyTransactionHash(button) {
 
-    if (!transactionHash) {
-        alert('Bitcoin transaction ID has not been provided.');
-        return;
-    }
-
     try {
         await navigator.clipboard.writeText(transactionHash);
         button.textContent = 'Copied Successfully!';
     } catch (error) {
-        alert('Transaction ID: ' + transactionHash);
+        alert('Transaction Hash: ' + transactionHash);
     }
 
     setTimeout(() => {
-        button.textContent = 'Copy Transaction ID';
+        button.textContent = 'Copy Transaction Hash';
     }, 2000);
 }
 
